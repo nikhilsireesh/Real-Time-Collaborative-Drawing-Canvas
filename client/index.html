@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Collaborative Canvas</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside id="toolbar">
+        <div class="brand">Collaborative Canvas</div>
+
+        <div class="tools">
+          <button id="tool-brush" class="tool active">Brush</button>
+          <button id="tool-eraser" class="tool">Eraser</button>
+        </div>
+
+        <div class="controls">
+          <div class="palette" id="palette">
+            <!-- swatches populated in HTML for simplicity -->
+            <button class="swatch" data-color="#000000" style="background:#000"></button>
+            <button class="swatch" data-color="#ff3b30" style="background:#ff3b30"></button>
+            <button class="swatch" data-color="#ff9500" style="background:#ff9500"></button>
+            <button class="swatch" data-color="#ffcc00" style="background:#ffcc00"></button>
+            <button class="swatch" data-color="#4cd964" style="background:#4cd964"></button>
+            <button class="swatch" data-color="#5ac8fa" style="background:#5ac8fa"></button>
+            <button class="swatch" data-color="#007aff" style="background:#007aff"></button>
+            <button class="swatch" data-color="#5856d6" style="background:#5856d6"></button>
+            <input id="color" type="color" value="#000000" title="Custom color">
+          </div>
+
+          <label class="size-label">Size <input id="size" type="range" min="1" max="40" value="4"></label>
+        </div>
+
+        <div class="actions">
+          <button id="undo">Undo</button>
+          <button id="redo">Redo</button>
+        </div>
+
+        <div class="group users-wrap">
+          <div id="users">Users:</div>
+        </div>
+      </aside>
+
+      <main id="main">
+        <canvas id="canvas"></canvas>
+      </main>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="websocket.js"></script>
+    <script src="canvas.js"></script>
+    <script src="main.js"></script>
+  </body>
+  </html>
